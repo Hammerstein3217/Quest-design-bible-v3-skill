@@ -1,56 +1,61 @@
-# Quest Design Bible（任务设计法则）Skill
+# Quest Design Bible
 
-一个面向 AI Agent 的游戏任务（Quest/Mission）流程**设计与评审**技能。源自一份游戏任务设计脑图，融合了任务设计综述文章的方法论，经过 AI 化改造与多轮盲测迭代（当前 v3）。
+用于生成和评审游戏任务（Quest/Mission）流程的 Codex Skill。它先确认目标游戏已有的操作与表现形式，再设计任务节点、空间动线、情绪节奏和回溯条件。生成的设计案与评审报告均交付为可离线打开的单个 HTML 文件。
 
-## 功能
+当前版本：**v3.1.0**。本次更新见 [CHANGELOG.md](CHANGELOG.md)。
 
-### 生成模式
-按六层框架约束生成完整的游戏任务流程设计：
+## 能做什么
 
-**定调（神）→ 任务元素 → 结构选型 → 空间动线 → 情绪节奏 → 工程校验**
+- **生成任务设计案**：按“定调 → 元素 → 结构 → 动线 → 节奏 → 工程校验”组织设计。任务流程图以单个 Step（玩家当前目标）或流程 Event（触发到一次状态变化）为单位；Info Event、Challenge Event 和 Act Block 写在节点内部。
+- **评审已有方案**：先分别判断任务场景（开放区域或独立关卡）与链接方式（步进型或事件型），再选用适用检查项。报告给出证据、通过/警告/不通过结论，以及可执行的修改建议。
+- **校准具体游戏**：挑战只使用该游戏实际具备或明确拟新增的玩法；关键桥段匹配它能承载的对话、动画、镜头和场景状态。未知规则与制作资产会标明为待确认，不从游戏品类直接推定。
 
-- 定调：故事提炼清单、叙事结构选择、叙事目的三分法（强情绪/强逻辑/强体验）
-- 元素：Info Event / Challenge Event / Act Block 三元素体系与组合规则（起伏上升原则）
-- 结构：线性/分支/网状形态选型（含网状任务五步法）+ 步进式/事件-目标/事件-事件链接方式
-- 动线：开放式（展览馆原则）/ 封闭式（节奏动线）规则、线性收束与非线性放射
-- 节奏：节奏打分原型法、慢拍/快拍、记忆点设计（欺骗叙事三步法）
-- 工程：Target 情境推演一致性、回溯机制、防卡死
+技能覆盖任务流程与叙事体验设计，不展开数值平衡、奖励和经济系统设计。
 
-生成完成后自动执行自检（逐项过评审清单）。
+## 文件
 
-### 评审模式
-对已有任务设计方案逐项检查（40 项检查清单），输出三档判定（✅通过 / ⚠️警告 / ❌不通过）的分级评审报告：证据引用、按根因归并的问题计数、合规修正 + 创造性修复双层建议。
-
-## 输出格式
-
-**v3 起，所有生成结果以单个自包含 HTML 文档交付**：内嵌 CSS/JS、无外部依赖，包含可交互的任务动线图（SVG，节点按空间位置摆放、点击查看剧情/挑战/三维度/分支/设计意图）、情绪曲线可视化与图例。
-
-## 目录结构
-
-```
-quest-design-bible/
-├── SKILL.md                        # 入口：模式路由、输入契约、工作流、输出要求
-└── references/
-    ├── design-principles.md        # 六层框架完整规则集 + 叙事形式库 + 术语表
-    ├── output-templates.md         # 对外表达规范、生成/评审模板、正例反例、HTML 交付规范
-    └── review-checklist.md         # 40 项评审/自检清单（三档判定 + 归并计数规则）
+```text
+SKILL.md                       入口、模式路由与工作流
+references/
+  design-principles.md         设计原则与 Step/Event 拆分规则
+  output-templates.md          对外表达与 HTML 交付规范
+  review-checklist.md          按任务场景和链接方式选用的检查项
+CHANGELOG.md                   版本更新说明
+scripts/package_skill.py       生成可分发的 .skill 压缩包
+dist/quest-design-bible-v3.1.0.skill
 ```
 
-## 使用方式
+仓库根目录就是 Skill 目录。`dist/` 中的 `.skill` 是 ZIP 格式，内部只包含 `quest-design-bible/SKILL.md` 和三份 `references/` 文件；README、更新记录和打包脚本不进入运行时包。
 
-将本目录作为 Agent Skill 安装（或将整个目录打包为 `.skill` 文件后导入支持技能系统的平台）。触发示例：
+## 安装
 
-- 「帮我为 XX 游戏设计一段任务流程」→ 生成模式
-- 「评审一下这份任务设计方案」→ 评审模式
+直接从仓库安装到个人技能目录：
 
-## 质量验证
+```bash
+git clone https://github.com/Hammerstein3217/Quest-design-bible-v3-skill.git \
+  "${CODEX_HOME:-$HOME/.codex}/skills/quest-design-bible"
+```
 
-本技能经过 swarm 盲测迭代：
+或者下载仓库中的 [`dist/quest-design-bible-v3.1.0.skill`](dist/quest-design-bible-v3.1.0.skill)，把它作为 ZIP 压缩包解压到 `${CODEX_HOME:-$HOME/.codex}/skills/`。解压后应存在 `quest-design-bible/SKILL.md`。已安装旧版本时，先备份本地修改，再用本仓库文件更新。
 
-- **v1**：基于原始脑图的 AI 化改写。生成/评审两组盲测（with_skill vs 无 skill）全胜
-- **v2**：整合任务设计综述文章（定调、结构形态学、节奏打分、记忆点等）。v2 vs v1 盲测胜
-- **v3**：最终交付统一为可交互 HTML 文档格式
+## 使用
 
-## 许可
+- “为某款游戏设计一条任务线，并给出流程与关卡动线。”
+- “评审这份任务设计，指出规则口径和节点衔接问题。”
 
-仅供学习与研究用途。框架理念归原作者所有。
+生成模式的 HTML 页面首先呈现可点击的 Step/Event 流程图，随后是节点总览与详情、空间动线图和情绪曲线。检查过程只在自检摘要中出现，正文以玩家会看到、听到和操作的内容为主。
+
+## 维护与验证
+
+修改 `SKILL.md` 或 `references/` 后，运行：
+
+```bash
+python3 scripts/package_skill.py --version 3.1.0
+python3 -m zipfile -t dist/quest-design-bible-v3.1.0.skill
+```
+
+Skill 的入口结构可用 Codex 的 `skill-creator` 中 `quick_validate.py` 检查。ZIP 校验只能确认文件完整；实际质量仍需用目标游戏的任务生成和评审案例检验。
+
+## 许可与来源
+
+仅供学习与研究用途。框架理念归原作者所有。本仓库将其整理为供 AI Agent 使用的任务设计与评审流程。

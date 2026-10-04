@@ -10,8 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     Path("SKILL.md"),
     Path("references/design-principles.md"),
+    Path("references/expression-precision.md"),
     Path("references/output-templates.md"),
     Path("references/review-checklist.md"),
+    Path("references/review-workflow.md"),
+    Path("references/player-experience-review.md"),
+    Path("references/flow-engineering-review.md"),
 ]
 
 

@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     Path("SKILL.md"),
     Path("references/design-principles.md"),
+    Path("references/playable-scenes.md"),
+    Path("references/rendering.md"),
+    Path("scripts/render_quest.py"),
+    Path("assets/quest.html"),
     Path("references/expression-precision.md"),
     Path("references/output-templates.md"),
     Path("references/review-checklist.md"),
